@@ -10,9 +10,9 @@ import com.neusoft.planewar.util.GameUtil;
 /**
  * 
  * @author zzk<br>
- * 1.Ğ´Ò»¸öÀà¼Ì³ĞFrameÀà<br>
- * 2.ÉèÖÃ´°¿ÚÊôĞÔ <br>
- * 3.ÖØĞ´paint(Graphics g)
+ * 1.å†™ä¸€ä¸ªç±»ç»§æ‰¿Frameç±»<br>
+ * 2.è®¾ç½®çª—å£å±æ€§ <br>
+ * 3.é‡å†™paint(Graphics g)
  */
 public class TestFrame2 extends MyFrame {
 
@@ -21,24 +21,24 @@ public class TestFrame2 extends MyFrame {
 	int y = 0;
 	int xSpeed = 10;
 	int ySpeed = 1;
-	int width = background.getWidth(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
-	int height = background.getHeight(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
+	int width = background.getWidth(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
+	int height = background.getHeight(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
 	/**
-	 * Ìí¼ÓBooleanÀàĞÍµÄ±äÁ¿¸Ä±äÔË¶¯×´Ì¬<br>
-	 * Ò»¿ªÊ¼Ïò×óÔË¶¯
+	 * æ·»åŠ Booleanç±»å‹çš„å˜é‡æ”¹å˜è¿åŠ¨çŠ¶æ€<br>
+	 * ä¸€å¼€å§‹å‘å·¦è¿åŠ¨
 	 */
 	boolean right = false;
 
 	@Override
 	public void paint(Graphics g) {
 		g.drawImage(background, x, y, null);
-		if (right) {// µ±Ç°·½Ïò
+		if (right) {// å½“å‰æ–¹å‘
 			x += xSpeed;
 		} else {
 			x -= xSpeed;
 		}
 
-		if (x > (Constant.GAME_WIDTH - width)) {// ÏÂÒ»²½µÄ·½Ïò
+		if (x > (Constant.GAME_WIDTH - width)) {// ä¸‹ä¸€æ­¥çš„æ–¹å‘
 			right = false;
 		} else if (x < 0) {
 			right = true;

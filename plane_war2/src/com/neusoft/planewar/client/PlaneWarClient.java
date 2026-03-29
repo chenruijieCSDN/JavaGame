@@ -1,14 +1,17 @@
 package com.neusoft.planewar.client;
 
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.List;
 import java.util.Random;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.neusoft.planewar.constant.Constant;
@@ -19,10 +22,18 @@ import com.neusoft.planewar.core.Item;
 import com.neusoft.planewar.core.Missile;
 import com.neusoft.planewar.core.MyFrame;
 import com.neusoft.planewar.core.Plane;
+import com.neusoft.planewar.util.GameUtil;
 import com.neusoft.planewar.util.ImageUtil;
 import com.neusoft.planewar.util.MusicUtil;
 
 public class PlaneWarClient extends MyFrame {
+
+	private static final int PAUSE_BTN_W = 72;
+	private static final int PAUSE_BTN_H = 26;
+	private static final int PAUSE_BTN_MARGIN = 8;
+	private static final int PAUSE_BTN_X = Constant.GAME_WIDTH - PAUSE_BTN_W - PAUSE_BTN_MARGIN;
+	private static final int PAUSE_BTN_Y = Constant.GAME_HEIGHT - PAUSE_BTN_H - PAUSE_BTN_MARGIN;
+
 	Point center = new Point((Constant.GAME_WIDTH) / 2, (Constant.GAME_HEIGHT) / 2);
 	public Plane myPlane = new Plane(this, true);
 	public List<EnemyPlane> enemyPlanes = new CopyOnWriteArrayList<>();
@@ -38,7 +49,18 @@ public class PlaneWarClient extends MyFrame {
 	@Override
 	public void launchFrame() {
 		super.launchFrame();
-		// Ìí¼Ó¼üÅÌ¼àÌýÆ÷
+		addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				int mx = e.getX();
+				int my = e.getY();
+				if (mx >= PAUSE_BTN_X && mx < PAUSE_BTN_X + PAUSE_BTN_W
+						&& my >= PAUSE_BTN_Y && my < PAUSE_BTN_Y + PAUSE_BTN_H) {
+					GameUtil.setPaused(!GameUtil.paused);
+					requestFocus();
+				}
+			}
+		});
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -50,11 +72,19 @@ public class PlaneWarClient extends MyFrame {
 				myPlane.keyReleased(e);
 			}
 		});
+		requestFocus();
 		PlaneWarClient pwc = this;
 		new Thread() {
 			@Override
 			public void run() {
 				while (true) {
+					while (GameUtil.paused) {
+						try {
+							Thread.sleep(50);
+						} catch (InterruptedException ignored) {
+							return;
+						}
+					}
 					int r = random.nextInt(7);
 					EnemyPlane enemyPlane = null;
 					switch (r) {
@@ -92,6 +122,13 @@ public class PlaneWarClient extends MyFrame {
 			@Override
 			public void run() {
 				while(true){
+					while (GameUtil.paused) {
+						try {
+							Thread.sleep(50);
+						} catch (InterruptedException ignored) {
+							return;
+						}
+					}
 					int r = random.nextInt(7)+1;
 					System.out.println(r);
 					background=new Background(0, 4, "background_0"+r); 
@@ -121,8 +158,10 @@ public class PlaneWarClient extends MyFrame {
 			enemyPlane.draw(g);
 		}
 		for (Missile missile : missiles) {
-			missile.hitPlanes(enemyPlanes);
-			missile.hitPlane(myPlane);
+			if (!GameUtil.paused) {
+				missile.hitPlanes(enemyPlanes);
+				missile.hitPlane(myPlane);
+			}
 			missile.draw(g);
 		}
 		for (Explode explode : explodes) {
@@ -130,9 +169,27 @@ public class PlaneWarClient extends MyFrame {
 		}
 		for (Item item : items) {
 			item.draw(g);
-			item.hitMyPlane(myPlane);
+			if (!GameUtil.paused) {
+				item.hitMyPlane(myPlane);
+			}
 		}
 
+		drawPauseButton(g);
+	}
+
+	private void drawPauseButton(Graphics g) {
+		g.setColor(new Color(20, 22, 30, 210));
+		g.fillRoundRect(PAUSE_BTN_X, PAUSE_BTN_Y, PAUSE_BTN_W, PAUSE_BTN_H, 8, 8);
+		g.setColor(new Color(70, 75, 88));
+		g.drawRoundRect(PAUSE_BTN_X, PAUSE_BTN_Y, PAUSE_BTN_W, PAUSE_BTN_H, 8, 8);
+		g.setColor(Color.WHITE);
+		g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
+		String label = GameUtil.paused ? "\u7ee7\u7eed" : "\u6682\u505c";
+		FontMetrics fm = g.getFontMetrics();
+		int tw = fm.stringWidth(label);
+		int tx = PAUSE_BTN_X + (PAUSE_BTN_W - tw) / 2;
+		int ty = PAUSE_BTN_Y + (PAUSE_BTN_H + fm.getAscent() - fm.getDescent()) / 2;
+		g.drawString(label, tx, ty);
 	}
 
 	public static void main(String[] args) {

@@ -12,15 +12,39 @@ import javax.imageio.ImageIO;
 import javazoom.jl.player.Player;
 
 /**
- * »ñÈ¡µ±Ç°ÏîÄ¿ÖĞ¸÷ÖÖ×ÊÔ´
+ * è·å–å½“å‰é¡¹ç›®ä¸­å„ç§èµ„æº
  * @author zzk
  *
  */
 public class GameUtil {
+
+	public static volatile boolean paused = false;
+	private static long pausedTimeTotal = 0;
+	private static long pauseStartedAt = 0;
+
+	public static void setPaused(boolean p) {
+		if (p == paused) {
+			return;
+		}
+		long now = System.currentTimeMillis();
+		if (p) {
+			pauseStartedAt = now;
+		} else {
+			pausedTimeTotal += now - pauseStartedAt;
+		}
+		paused = p;
+	}
+
+	public static long effectiveElapsed(long gameStartMs) {
+		long now = System.currentTimeMillis();
+		long freeze = paused ? (now - pauseStartedAt) : 0;
+		return now - gameStartMs - pausedTimeTotal - freeze;
+	}
+
 	/**
-	 * ¸ù¾İÍ¼Æ¬µÄÏà¶ÔÂ·¾¶»ñÈ¡Í¼Æ¬
+	 * æ ¹æ®å›¾ç‰‡çš„ç›¸å¯¹è·¯å¾„è·å–å›¾ç‰‡
 	 * @param imagePath
-	 * @return Í¼Æ¬
+	 * @return å›¾ç‰‡
 	 */
 	public static Image getImage(String imagePath){
 		URL url = GameUtil.class.getClassLoader().getResource(imagePath);

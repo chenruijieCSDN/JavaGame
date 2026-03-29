@@ -6,7 +6,7 @@ import java.awt.Point;
 import java.util.Random;
 
 /**
- * »æÍ¼¹¤¾ßÀà
+ * ç»˜å›¾å·¥å…·ç±»
  * 
  * @author zzk
  */
@@ -15,7 +15,7 @@ public class DrawUtil {
 	public static Color color = Color.BLACK;
 	public static boolean isRandomColor = false;
 	/**
-	 * »­Ïß
+	 * ç”»çº¿
 	 */
 	public static Point drawLine(Graphics g, Point start, double angle, int length) {
 		g.setColor(color);

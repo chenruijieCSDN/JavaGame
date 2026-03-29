@@ -4,9 +4,10 @@ import java.awt.Graphics;
 import java.awt.Image;
 
 import com.neusoft.planewar.constant.Constant;
+import com.neusoft.planewar.util.GameUtil;
 import com.neusoft.planewar.util.ImageUtil;
 /**
- * Ñ­»·±³¾°Í¼
+ * å¾ªçŽ¯èƒŒæ™¯å›¾
  * @author zzk
  *
  */
@@ -42,10 +43,12 @@ public class Background implements Drawable,Moveable{
 	public void draw(Graphics g) {
 		g.drawImage(backImg, x, y, null);
 		g.drawImage(backImg, x, y-Constant.GAME_HEIGHT,null);
-		y+=ySpeed;
-		x+=xSpeed;
-		if(y>Constant.GAME_HEIGHT){
-			y = 0;
+		if (!GameUtil.paused) {
+			y += ySpeed;
+			x += xSpeed;
+			if (y > Constant.GAME_HEIGHT) {
+				y = 0;
+			}
 		}
 	}
 }

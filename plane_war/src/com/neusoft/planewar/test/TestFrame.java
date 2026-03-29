@@ -9,7 +9,7 @@ import com.neusoft.planewar.util.ImageUtil;
 
 /**
  * 
- * @author zzk 1.Ğ´Ò»¸öÀà¼Ì³ĞFrameÀà 2.ÉèÖÃ´°¿ÚÊôĞÔ 3.ÖØĞ´paint(Graphics g)
+ * @author zzk 1.å†™ä¸€ä¸ªç±»ç»§æ‰¿Frameç±» 2.è®¾ç½®çª—å£å±æ€§ 3.é‡å†™paint(Graphics g)
  */
 public class TestFrame extends MyFrame {
 

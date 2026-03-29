@@ -12,9 +12,9 @@ import com.neusoft.planewar.util.GameUtil;
 /**
  * 
  * @author zzk<br>
- *         1.Ğ´Ò»¸öÀà¼Ì³ĞFrameÀà<br>
- *         2.ÉèÖÃ´°¿ÚÊôĞÔ <br>
- *         3.ÖØĞ´paint(Graphics g)
+ *         1.å†™ä¸€ä¸ªç±»ç»§æ‰¿Frameç±»<br>
+ *         2.è®¾ç½®çª—å£å±æ€§ <br>
+ *         3.é‡å†™paint(Graphics g)
  */
 public class TestFrame3 extends MyFrame {
 
@@ -22,10 +22,10 @@ public class TestFrame3 extends MyFrame {
 	int x = 0;
 	int y = 0;
 	double speed = 10;
-	int width = background.getWidth(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
-	int height = background.getHeight(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
+	int width = background.getWidth(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
+	int height = background.getHeight(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
 	/**
-	 * ÈÎÒâ½Ç¶Ètheta
+	 * ä»»æ„è§’åº¦theta
 	 */
 	double theta = Math.toRadians(60);
 
@@ -42,7 +42,7 @@ public class TestFrame3 extends MyFrame {
 			speed -= 0.001;
 		}
 		g.setColor(Color.WHITE);
-		g.setFont(new Font("Î¢ÈíÑÅºÚ", Font.BOLD, 20));
+		g.setFont(new Font("å¾®è½¯é›…é»‘", Font.BOLD, 20));
 		g.drawString("speed:" + speed, 200, 100);
 		if (y > (Constant.GAME_HEIGHT - height) || y < 0) {
 			theta = -theta;

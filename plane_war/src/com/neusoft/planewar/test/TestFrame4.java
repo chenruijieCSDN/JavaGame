@@ -10,27 +10,27 @@ import com.neusoft.planewar.util.GameUtil;
 /**
  * 
  * @author zzk<br>
- *         1.Ğ´Ò»¸öÀà¼Ì³ĞFrameÀà<br>
- *         2.ÉèÖÃ´°¿ÚÊôĞÔ <br>
- *         3.ÖØĞ´paint(Graphics g)
+ *         1.å†™ä¸€ä¸ªç±»ç»§æ‰¿Frameç±»<br>
+ *         2.è®¾ç½®çª—å£å±æ€§ <br>
+ *         3.é‡å†™paint(Graphics g)
  */
 public class TestFrame4 extends MyFrame {
 
 	Image background = GameUtil.getImage("com/neusoft/planewar/img/ball.png");
 	int x = 0;
 	int y = 0;
-	int width = background.getWidth(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
-	int height = background.getHeight(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
+	int width = background.getWidth(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
+	int height = background.getHeight(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
 	/**
-	 * ÈÎÒâ½Ç¶Ètheta
+	 * ä»»æ„è§’åº¦theta
 	 */
 	double theta;
 	/**
-	 * °ë³¤Öá
+	 * åŠé•¿è½´
 	 */
 	int longAixs = (Constant.GAME_WIDTH-width)/2;
 	/**
-	 * °ë¶ÌÖá
+	 * åŠçŸ­è½´
 	 */
 	int shortAixs = (Constant.GAME_HEIGHT-height)/2;
 	double speed = 0.05;

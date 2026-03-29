@@ -11,7 +11,7 @@ import com.neusoft.planewar.core.MyFrame;
 import com.neusoft.planewar.util.GameUtil;
 
 /**
- * ºûµûÇúÏß
+ * è´è¶æ›²çº¿
  * @author zzk
  *x=a*(2*cos(t)-cos(2*t))
  *y=a*(2*sin(t)-sin(2*t))
@@ -21,10 +21,10 @@ public class TestFrame12 extends MyFrame {
 	Image background = GameUtil.getImage("com/neusoft/planewar/img/ball.png");
 	int x = 0;
 	int y = 0;
-	int width = background.getWidth(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
-	int height = background.getHeight(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
+	int width = background.getWidth(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
+	int height = background.getHeight(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
 	/**
-	 * ÈÎÒâ½Ç¶Ètheta
+	 * ä»»æ„è§’åº¦theta
 	 */
 	Point center = new Point((Constant.GAME_WIDTH-width)/2, (Constant.GAME_HEIGHT-height)/2);
 	double theta;
@@ -37,7 +37,7 @@ public class TestFrame12 extends MyFrame {
 		x =  (int) (Constant.GAME_WIDTH/2+a*Math.sin(theta)*(Math.pow(Math.E,Math.cos(theta)-2*Math.cos(4*theta)-Math.pow(Math.sin(theta/12), 5))));
 		y =  (int) (Constant.GAME_HEIGHT/2+a*Math.cos(theta)*(Math.pow(Math.E,Math.cos(theta)-2*Math.cos(4*theta)-Math.pow(Math.sin(theta/12), 5))));
 		theta=theta+speed;
-		g.setFont(new Font("Î¢ÈíÑÅºÚ", Font.BOLD, 20));
+		g.setFont(new Font("å¾®è½¯é›…é»‘", Font.BOLD, 20));
 		g.setColor(Color.WHITE);
 		g.drawString("speed:"+speed, center.x,center.y);
 		

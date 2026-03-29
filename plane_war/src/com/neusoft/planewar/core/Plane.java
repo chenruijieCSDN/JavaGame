@@ -8,19 +8,20 @@ import java.awt.event.KeyEvent;
 
 import com.neusoft.planewar.client.PlaneWarClient;
 import com.neusoft.planewar.constant.Constant;
+import com.neusoft.planewar.util.GameUtil;
 import com.neusoft.planewar.util.ImageUtil;
 import com.neusoft.planewar.util.MusicUtil;
 
 public class Plane extends PlaneWarObject {
-	public double speed = 10;// ËÙ¶È
+	public double speed = 10;// é€Ÿåº¦
 	public boolean left, up, right, down;
-	public int blood;// ÑªÁ¿
-	public int level;// µÈ¼¶
-	public int type;// µÈ¼¶
-	public int score = 0;// »ı·Ö
+	public int blood;// è¡€é‡
+	public int level;// ç­‰çº§
+	public int type;// ç­‰çº§
+	public int score = 0;// ç§¯åˆ†
 
 	/**
-	 * ÎŞ²Î¹¹Ôì
+	 * æ— å‚æ„é€ 
 	 */
 	public Plane() {
 		super();
@@ -41,7 +42,7 @@ public class Plane extends PlaneWarObject {
 	}
 
 	/**
-	 * ´ø²Î¹¹Ôì
+	 * å¸¦å‚æ„é€ 
 	 */
 
 	public Plane(int x, int y, Image img, int width, int height) {
@@ -72,7 +73,7 @@ public class Plane extends PlaneWarObject {
 	}
 
 	/**
-	 * ÅĞ¶ÏÎÒ·½·É»ú³ö½çÎÊÌâ
+	 * åˆ¤æ–­æˆ‘æ–¹é£æœºå‡ºç•Œé—®é¢˜
 	 */
 	private void outOfBounds() {
 		if (x <= 0)
@@ -86,12 +87,12 @@ public class Plane extends PlaneWarObject {
 	}
 
 	/**
-	 * ÊÇ·ñ¿ª»ğ
+	 * æ˜¯å¦å¼€ç«
 	 */
 	public boolean fire;
 
 	/**
-	 * ÎÒ·½·É»ú·¢×Óµ¯µÄ·½·¨
+	 * æˆ‘æ–¹é£æœºå‘å­å¼¹çš„æ–¹æ³•
 	 */
 	public void fire() {
 		// pwc.musics.add(mu);
@@ -105,7 +106,7 @@ public class Plane extends PlaneWarObject {
 	boolean superFire;
 
 	/**
-	 * ³¬¼¶×Óµ¯
+	 * è¶…çº§å­å¼¹
 	 */
 	public void superFire() {
 		if (superFireCount > 0) {
@@ -126,7 +127,7 @@ public class Plane extends PlaneWarObject {
 	}
 
 	/**
-	 * ÅĞ¶ÏÊÇ·ñ´æ»î
+	 * åˆ¤æ–­æ˜¯å¦å­˜æ´»
 	 */
 	public boolean live = true;
 
@@ -154,6 +155,13 @@ public class Plane extends PlaneWarObject {
 	@Override
 	public void draw(Graphics g) {
 		img = ImageUtil.images.get("myPlane_0" + type + "_0" + level);
+		if (GameUtil.paused) {
+			if (live) {
+				g.drawImage(img, x, y, null);
+			}
+			drawBloodAndScore(g);
+			return;
+		}
 		if (blood <= 0 && live) {
 			live = false;
 			Explode ex = new Explode(pwc, x, y);
@@ -174,7 +182,7 @@ public class Plane extends PlaneWarObject {
 	}
 
 	/**
-	 * »­ÑªÌõºÍ»ı·Ö
+	 * ç”»è¡€æ¡å’Œç§¯åˆ†
 	 * 
 	 * @param g
 	 */
@@ -190,42 +198,47 @@ public class Plane extends PlaneWarObject {
 			g.drawImage(blood_blank, 10 + bloodImg.getWidth(null) - blood_blank.getWidth(null) * (j + 1), 40 + 14,
 					null);
 		}
-		// »­»ı·Ö
+		// ç”»ç§¯åˆ†
 		g.drawImage(ImageUtil.images.get("score"), 10, 40 + bloodImg.getHeight(null) + 12, null);
-		g.setFont(new Font("Î¢ÈíÑÅºÚ", Font.BOLD, 40));
+		g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 40));
 		g.setColor(Color.WHITE);
 		g.drawString(score + "", 10 + scoreImg.getWidth(null) + 10, 40 + bloodImg.getHeight(null) + 50);
 	}
 
 	/**
-	 * ´óÕĞÊ£Óà´ÎÊı
+	 * å¤§æ‹›å‰©ä½™æ¬¡æ•°
 	 */
 	public int superFireCount = 0;
 
 	/**
-	 * °´ÏÂ¼üÅÌµÄ·½·¨
+	 * æŒ‰ä¸‹é”®ç›˜çš„æ–¹æ³•
 	 * 
 	 * @param e
 	 */
 	public void keyPressed(KeyEvent e) {
 		switch (e.getKeyCode()) {
 		case KeyEvent.VK_A:
+		case KeyEvent.VK_LEFT:
 			left = true;
 			break;
 		case KeyEvent.VK_S:
+		case KeyEvent.VK_DOWN:
 			down = true;
 			break;
 		case KeyEvent.VK_D:
+		case KeyEvent.VK_RIGHT:
 			right = true;
 			break;
 		case KeyEvent.VK_W:
+		case KeyEvent.VK_UP:
 			up = true;
 			break;
-		case KeyEvent.VK_J:// ·¢×Óµ¯
+		case KeyEvent.VK_J:
+		case KeyEvent.VK_SPACE:
 			superFire = false;
 			fire = true;
 			break;
-		case KeyEvent.VK_SPACE:// ·¢³¬¼¶×Óµ¯
+		case KeyEvent.VK_K:
 			fire = false;
 			superFire = true;
 			break;
@@ -233,26 +246,31 @@ public class Plane extends PlaneWarObject {
 	}
 
 	/**
-	 * ËÉ¿ª¼üÅÌµÄ·½·¨
+	 * æ¾å¼€é”®ç›˜çš„æ–¹æ³•
 	 * 
 	 * @param e
-	 *            ¼üÅÌÊÂ¼ş
+	 *            é”®ç›˜äº‹ä»¶
 	 */
 	public void keyReleased(KeyEvent e) {
 		switch (e.getKeyCode()) {
 		case KeyEvent.VK_A:
+		case KeyEvent.VK_LEFT:
 			left = false;
 			break;
 		case KeyEvent.VK_S:
+		case KeyEvent.VK_DOWN:
 			down = false;
 			break;
 		case KeyEvent.VK_D:
+		case KeyEvent.VK_RIGHT:
 			right = false;
 			break;
 		case KeyEvent.VK_W:
+		case KeyEvent.VK_UP:
 			up = false;
 			break;
-		case KeyEvent.VK_J:// ·¢×Óµ¯
+		case KeyEvent.VK_J:
+		case KeyEvent.VK_SPACE:
 			fire = false;
 			break;
 		}

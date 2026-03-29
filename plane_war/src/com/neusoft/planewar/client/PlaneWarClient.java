@@ -1,11 +1,15 @@
 package com.neusoft.planewar.client;
 
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.ArrayList;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -17,10 +21,18 @@ import com.neusoft.planewar.core.Item;
 import com.neusoft.planewar.core.Missile;
 import com.neusoft.planewar.core.MyFrame;
 import com.neusoft.planewar.core.Plane;
+import com.neusoft.planewar.util.GameUtil;
 import com.neusoft.planewar.util.ImageUtil;
 import com.neusoft.planewar.util.MusicUtil;
 
 public class PlaneWarClient extends MyFrame {
+
+	private static final int PAUSE_BTN_W = 72;
+	private static final int PAUSE_BTN_H = 26;
+	private static final int PAUSE_BTN_MARGIN = 8;
+	private static final int PAUSE_BTN_X = Constant.GAME_WIDTH - PAUSE_BTN_W - PAUSE_BTN_MARGIN;
+	private static final int PAUSE_BTN_Y = Constant.GAME_HEIGHT - PAUSE_BTN_H - PAUSE_BTN_MARGIN;
+
 	Point center = new Point((Constant.GAME_WIDTH) / 2, (Constant.GAME_HEIGHT) / 2);
 	public Plane myPlane = null;
 	public List<EnemyPlane> enemyPlanes = new CopyOnWriteArrayList<>();
@@ -32,76 +44,100 @@ public class PlaneWarClient extends MyFrame {
 
 	public void generateEnemy() {
 
-		// 12*1
-		for (int i = 0; i < 6; i++) {// 6架小boss
+		// wave 12*1
+		for (int i = 0; i < 6; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, -400 + 100 * i, 300, 1, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		for (int i = 0; i < 6; i++) {// 6架小boss
+		for (int i = 0; i < 6; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 50 + 80 * i, -100, 2, false);
 			enemyPlanes.add(enemyPlane);
 		}
 		// 6*7
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 0, 0, 3, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 0, 0, 4, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, -400 + 100 * i, 300, 1, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 50 + 80 * i, -100, 2, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 0, 0, 3, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 0, 0, 4, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));// 1中
-		for (int i = 0; i < 5; i++) {// 5架小boss
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));
+		for (int i = 0; i < 5; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 0, 0, 3, false);
 			enemyPlanes.add(enemyPlane);
 		}
 		// 8*2
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));// 2中
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));
 		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));
-		for (int i = 0; i < 6; i++) {// 6架小boss
+		for (int i = 0; i < 6; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, -400 + 100 * i, 300, 1, false);
 			enemyPlanes.add(enemyPlane);
 		}
-		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));// 2中
+		enemyPlanes.add(new EnemyPlane(this, 0, 0, 5, false));
 		enemyPlanes.add(new EnemyPlane(this, 0, 0, 6, false));
-		for (int i = 0; i < 6; i++) {// 6架小boss
+		for (int i = 0; i < 6; i++) {
 			EnemyPlane enemyPlane = new EnemyPlane(this, 50 + 80 * i, -100, 2, false);
 			enemyPlanes.add(enemyPlane);
 		}
 
-		/*
-		 * 大BOSS1
-		 */
-		enemyPlanes.add(new EnemyPlane(this, 1, 100, 100, false));// 1大
+		enemyPlanes.add(new EnemyPlane(this, 1, 100, 100, false));
 
 	}
 
 	@Override
 	public void launchFrame() {
 		super.launchFrame();
-		// 添加键盘监听器
+		addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				int mx = e.getX();
+				int my = e.getY();
+				if (mx >= PAUSE_BTN_X && mx < PAUSE_BTN_X + PAUSE_BTN_W
+						&& my >= PAUSE_BTN_Y && my < PAUSE_BTN_Y + PAUSE_BTN_H) {
+					GameUtil.setPaused(!GameUtil.paused);
+					requestFocus();
+				}
+			}
+		});
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if (myPlane != null) {
+					myPlane.keyPressed(e);
+				}
+			}
+
+			@Override
+			public void keyReleased(KeyEvent e) {
+				if (myPlane != null) {
+					myPlane.keyReleased(e);
+				}
+			}
+		});
+		requestFocus();
 
 		generateEnemy();
 
@@ -126,8 +162,10 @@ public class PlaneWarClient extends MyFrame {
 		}
 		if (myPlane != null) {
 			for (Missile missile : missiles) {
-				missile.hitPlanes(enemyPlanes);
-				missile.hitPlane(myPlane);
+				if (!GameUtil.paused) {
+					missile.hitPlanes(enemyPlanes);
+					missile.hitPlane(myPlane);
+				}
 				missile.draw(g);
 			}
 			myPlane.draw(g);
@@ -136,90 +174,93 @@ public class PlaneWarClient extends MyFrame {
 			}
 			for (Item item : items) {
 				item.draw(g);
-				item.hitMyPlane(myPlane);
+				if (!GameUtil.paused) {
+					item.hitMyPlane(myPlane);
+				}
 			}
 
 		}
+		drawPauseButton(g);
+	}
+
+	private void drawPauseButton(Graphics g) {
+		g.setColor(new Color(20, 22, 30, 210));
+		g.fillRoundRect(PAUSE_BTN_X, PAUSE_BTN_Y, PAUSE_BTN_W, PAUSE_BTN_H, 8, 8);
+		g.setColor(new Color(70, 75, 88));
+		g.drawRoundRect(PAUSE_BTN_X, PAUSE_BTN_Y, PAUSE_BTN_W, PAUSE_BTN_H, 8, 8);
+		g.setColor(Color.WHITE);
+		g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
+		String label = GameUtil.paused ? "\u7ee7\u7eed" : "\u6682\u505c";
+		FontMetrics fm = g.getFontMetrics();
+		int tw = fm.stringWidth(label);
+		int tx = PAUSE_BTN_X + (PAUSE_BTN_W - tw) / 2;
+		int ty = PAUSE_BTN_Y + (PAUSE_BTN_H + fm.getAscent() - fm.getDescent()) / 2;
+		g.drawString(label, tx, ty);
 	}
 
 	public int index = 0;
 
 	public void first(Graphics g) {
-		long time = System.currentTimeMillis() - start;
-		if (time >= 1950 && time < 2000) {// 2秒飞机出现
+		long time = GameUtil.effectiveElapsed(start);
+		if (myPlane == null && time >= 1950) {
 			myPlane = new Plane(this, true);
-			addKeyListener(new KeyAdapter() {
-				@Override
-				public void keyPressed(KeyEvent e) {
-					myPlane.keyPressed(e);
-				}
-
-				@Override
-				public void keyReleased(KeyEvent e) {
-					myPlane.keyReleased(e);
-				}
-			});
+			requestFocus();
 		}
-		if (time >= 3950) {// 4秒12架小飞机
+		if (time >= 3950) {
 			for (index = 0; index < 12; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 5950) {// 6秒 1个中BOSS（从上往下直线进入）和5个小BOSS进入画面（从右往左）
+		if (time >= 5950) {
 			for (index = 12; index < 18; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 9950) {// 00：10
-							// 1个中BOSS（从左往右）和5个小BOSS进入画面（从右上往左下）（1——6道具随机产生）
+		if (time >= 9950) {
 			for (index = 18; index < 24; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 13950) {// 00：14
-							// 1个中BOSS（从上往下正弦函数）和5个小BOSS进入画面（从右往左）
+		if (time >= 13950) {
 			for (index = 24; index < 30; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 15950) {// 00：16 1个
-							// 中BOSS（从左往右）和5个小BOSS进入画面（1——6道具随机产生）
+		if (time >= 15950) {
 			for (index = 30; index < 36; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 17950) {// 00：18 1个
-							// 中BOSS（从左往右）和5个小BOSS进入画面（1——6道具随机产生）
+		if (time >= 17950) {
 			for (index = 36; index < 42; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 21950) {// 00：22
-							// 1个中BOSS和5个小BOSS进入画面（1——6道具随机产生）
+		if (time >= 21950) {
 			for (index = 42; index < 48; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 25950) {// 00：26 1个中BOSS和5个小BOSS进入画面
+		if (time >= 25950) {
 			for (index = 48; index < 54; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 31950) {// 00：32 2个中BOSS和6个小BOSS进入画面
+		if (time >= 31950) {
 			for (index = 54; index < 62; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 39950) {// 00：40 2个中BOSS和6个小BOSS进入画面（1——6道具随机产生）
+		if (time >= 39950) {
 			for (index = 62; index < 70; index++) {
 				enemyPlanes.get(index).draw(g);
 			}
 		}
-		if (time >= 45950 && time <= 47950) {// 00：48 警告
+		if (time >= 45950 && time <= 47950) {
 			Image warningImg = ImageUtil.images.get("warning");
 			g.drawImage(warningImg, (Constant.GAME_WIDTH - warningImg.getWidth(null)) / 2, center.y, null);
 		}
-		if (time >= 55000) {// 00：50 进行提示：危险警报 ，敌方大BOSS来袭
+		if (time >= 55000) {
 			for (index = 70; index < 71; index++) {
 				enemyPlanes.get(index).draw(g);
 			}

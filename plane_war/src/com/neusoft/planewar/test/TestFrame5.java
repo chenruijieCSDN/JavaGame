@@ -8,7 +8,7 @@ import com.neusoft.planewar.core.MyFrame;
 import com.neusoft.planewar.util.GameUtil;
 
 /**
- * Å×ÎïÏß
+ * æŠ›ç‰©çº¿
  * @author zzk
  *
  */
@@ -17,10 +17,10 @@ public class TestFrame5 extends MyFrame {
 	Image background = GameUtil.getImage("com/neusoft/planewar/img/ball.png");
 	int x = 0;
 	int y = 0;
-	int width = background.getWidth(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
-	int height = background.getHeight(null);// µÃµ½µ±Ç°Í¼Æ¬µÄ¿í¶È
+	int width = background.getWidth(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
+	int height = background.getHeight(null);// å¾—åˆ°å½“å‰å›¾ç‰‡çš„å®½åº¦
 	/**
-	 * ÈÎÒâ½Ç¶Ètheta
+	 * ä»»æ„è§’åº¦theta
 	 */
 	double theta;
 	int p = 5;
